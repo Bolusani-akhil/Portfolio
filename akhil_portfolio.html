@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bolusani Akhil — DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-logo span { color: var(--text-muted); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav ul a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 7rem 2rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 .name-accent { color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-role .blink {
+    color: var(--accent2);
+    animation: blink 1.1s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-desc {
+    max-width: 600px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d1117;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); background: rgba(88,166,255,0.06); }
+
+  /* STATS */
+  .stats {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 4rem 2rem; }
+
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 28px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .timeline-company {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-bullets li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .project-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .project-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: rgba(88,166,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(88,166,255,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .cert-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: rgba(88,166,255,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+
+  .cert-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .edu-degree {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .edu-badge {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent2);
+    background: rgba(63,185,80,0.08);
+    border: 1px solid rgba(63,185,80,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.05);
+  }
+
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(88,166,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* AVAILABILITY BADGE */
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(63,185,80,0.08);
+    border: 1px solid rgba(63,185,80,0.25);
+    color: var(--accent2);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .avail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  footer a { color: var(--text-muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .hero { padding: 4rem 1.5rem 3rem; }
+    section { padding: 3rem 1.5rem; }
+    .stats { padding: 0 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>akhil<span>.devops</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="about">
+  <div class="hero">
+    <div class="avail"><span class="avail-dot"></span>Available · Immediate joiner</div>
+    <div class="hero-eyebrow">DevOps Engineer</div>
+    <h1>Hi, I'm <span class="name-accent">Akhil</span><br/>Bolusani.</h1>
+    <div class="hero-role">I build cloud infrastructure<span class="blink">_</span></div>
+    <p class="hero-desc">DevOps Engineer with 2 years of experience designing and automating cloud-native infrastructure. Specialized in AWS, CI/CD pipelines, Kubernetes, and cloud security. I help teams ship faster and safer.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contact">Get in touch</a>
+      <a class="btn-outline" href="#experience">View experience</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Pipelines managed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Microservices migrated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">9.12</div>
+      <div class="stat-label">B.E. CGPA</div>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Technical skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">☁ AWS Services</div>
+        <div class="skill-tags">
+          <span class="tag">EC2</span><span class="tag">Lambda</span><span class="tag">S3</span>
+          <span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">ECS</span>
+          <span class="tag">ECR</span><span class="tag">CloudWatch</span><span class="tag">Lambda</span>
+          <!-- <span class="tag">EventBridge</span><span class="tag">SQS</span><span class="tag">SNS</span> -->
+          <!-- <span class="tag">Secrets Manager</span><span class="tag">SSM</span><span class="tag">KMS</span> -->
+          <!-- <span class="tag">Route53</span><span class="tag">ALB/NLB</span> -->
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">⚙ CI/CD & DevOps</div>
+        <div class="skill-tags">
+          <!-- <span class="tag">Azure DevOps</span><span class="tag">GitLab CI/CD</span> -->
+          <span class="tag">Azure DevOps</span><span class="tag">FluxCD</span>
+          <span class="tag">Git</span><span class="tag">GitOps</span>
+          <span class="tag">Release Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">📦 Containers & IaC</div>
+        <div class="skill-tags">
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">Helm</span><span class="tag">Terraform</span>
+          <!-- <span class="tag">CloudFormation</span><span class="tag">AWS CDK</span> -->
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">🔒 Security & Monitoring</div>
+        <div class="skill-tags">
+          <!-- <span class="tag">IAM Policies</span><span class="tag">KMS Encryption</span> -->
+          <span class="tag">Wiz Scanning</span><span class="tag">CloudWatch</span>
+          <span class="tag">IAM Policies</span><span class="tag">Power BI</span>
+          <span class="tag">DevSecOps</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">💻 Scripting & OS</div>
+        <div class="skill-tags">
+          <span class="tag">Bash / Shell</span><span class="tag">Python</span>
+          <span class="tag">SQL</span><span class="tag">Linux</span>
+          <span class="tag">Power Automate</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">🗄 Databases & Other</div>
+        <div class="skill-tags">
+          <span class="tag">Oracle DB</span><span class="tag">SQL</span>
+          <span class="tag">ServiceNow</span><span class="tag">REST APIs</span>
+          <span class="tag">Agile / Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Associate Software Engineer — DevOps</div>
+          <div class="timeline-date">Jun 2024 – Present</div>
+        </div>
+        <div class="timeline-company">S&P Global</div>
+        <ul class="timeline-bullets">
+          <li>Managed and maintained 50+ CI/CD pipelines monthly across Azure DevOps and GitLab, troubleshooting build, release, and deployment issues.</li>
+          <li>Led Kubernetes application deployments using Helm charts through CI/CD release pipelines, ensuring highly available application delivery.</li>
+          <li>Key role in OneStack migration of 150+ microservices to new Kubernetes platforms, onboarding services to FluxCD GitOps spoke repositories.</li>
+          <li>Provisioned and managed AWS cloud infrastructure (EC2, VPC, IAM, S3, Lambda) using Terraform for repeatable environment creation.</li>
+          <li>Automated container image security scanning using Bash/jq to parse Wiz scan reports and enforce vulnerability threshold policies.</li>
+          <li>Built Power BI dashboards to visualize CI/CD pipeline metrics, enabling data-driven operational excellence for engineering leadership.</li>
+          <li>Integrated Azure DevOps REST APIs and ServiceNow APIs to build a QA soft-gate mechanism for automated security exception validation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Key projects</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">🚀</div>
+        <div class="project-name">OneStack Microservices Migration</div>
+        <div class="project-desc">Migrated 150+ microservices to new Kubernetes platforms with zero critical failures. Configured app repositories and onboarded services to FluxCD GitOps spoke repos.</div>
+        <div class="project-tags">
+          <span class="project-tag">Kubernetes</span>
+          <span class="project-tag">FluxCD</span>
+          <span class="project-tag">Helm</span>
+          <span class="project-tag">GitOps</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔐</div>
+        <div class="project-name">Security Automation Pipeline</div>
+        <div class="project-desc">Built automated Bash + jq solution for Wiz container scan validation, enforcing security policies and vulnerability thresholds across all CI/CD pipelines.</div>
+        <div class="project-tags">
+          <span class="project-tag">Bash</span>
+          <span class="project-tag">Wiz</span>
+          <span class="project-tag">DevSecOps</span>
+          <span class="project-tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <div class="project-name">DevOps Observability Dashboard</div>
+        <div class="project-desc">Designed Power BI dashboards visualizing pipeline health KPIs — build status, deployment duration, trigger frequency — enabling proactive bottleneck detection.</div>
+        <div class="project-tags">
+          <span class="project-tag">Power BI</span>
+          <span class="project-tag">Oracle DB</span>
+          <span class="project-tag">Monitoring</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔗</div>
+        <div class="project-name">API-Driven Release Gate</div>
+        <div class="project-desc">Developed a QA soft-gate mechanism using Azure DevOps REST APIs and ServiceNow APIs to automate RITM-based security exception validation in release pipelines.</div>
+        <div class="project-tags">
+          <span class="project-tag">REST APIs</span>
+          <span class="project-tag">ServiceNow</span>
+          <span class="project-tag">Azure DevOps</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <section>
+  <div class="section-inner">
+    <div class="section-label ">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">☁</div>
+        <div>
+          <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+          <div class="cert-status">▸ Pursuing</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚙</div>
+        <div>
+          <div class="cert-name">AWS Certified DevOps Engineer – Professional</div>
+          <div class="cert-status">▸ Planned</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🛡</div>
+        <div>
+          <div class="cert-name">AWS Certified Developer – Associate</div>
+          <div class="cert-status">▸ Planned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section>
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Engineering — Information Technology</div>
+        <div class="edu-school">Vasavi College of Engineering, Hyderabad</div>
+        <div class="edu-detail">2020 – 2024 · Board of Secondary Education CGPA: 10.0 · Intermediate: 96.2%</div>
+      </div>
+      <div class="edu-badge">CGPA 9.12</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:akhilbolusani11@gmail.com">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">akhilbolusani11@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-card" href="tel:+917331161827">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 73311 61827</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/bolusani-akhil-48114a245" target="_blank">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">bolusani-akhil</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Hyderabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with care · <a href="mailto:akhilbolusani11@gmail.com">akhilbolusani11@gmail.com</a> · Bolusani Akhil © 2025</p>
+</footer>
+
+</body>
+</html>
